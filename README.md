@@ -39,7 +39,7 @@ Auf meinem Blog **[AI VERISONDA](https://aiverisonda.com)** ordne ich Entwicklun
 - **Verständlich.** Der Quelltext ist durchgehend kommentiert, Anleitungen sind in einfacher Sprache geschrieben.
 - **Nachvollziehbar.** Jede Version bleibt erhalten und wird mit SHA-256-Prüfsummen veröffentlicht. Nichts wird nachträglich überschrieben.
 - **Transparent mit KI.** Die Mitarbeit der KI ist in jedem Beitrag gekennzeichnet. Ideen, Entscheidungen und Prüfung bleiben beim Menschen.
-- **Sicherheit zuerst.** Nichts wird von fremden Servern nachgeladen. Sicherheitslücken können vertraulich gemeldet werden.
+- **Sicherheit zuerst.** Der Code wird immer wieder geprüft, nicht nur von der KI, die ihn geschrieben hat, sondern auch von anderen KI-Modellen. Sicherheitslücken können vertraulich gemeldet werden.
 
 ## Technologien
 
@@ -75,6 +75,6 @@ On GitHub I publish software that I develop **with the help of artificial intell
 
 **Main project:** **[SCORM-AutorenStudio](https://github.com/SMKern/SCORM-AutorenStudio)** ([README in English](https://github.com/SMKern/SCORM-AutorenStudio/blob/main/README.en.md)) is a free authoring tool in a single HTML file. It builds SCORM 1.2 packages for Moodle, offline and without installation. [Download](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio.html) · [Lite edition](https://github.com/SMKern/SCORM-AutorenStudio/releases/latest/download/SCORM-AutorenStudio-Lite.html) · [releases](https://github.com/SMKern/SCORM-AutorenStudio/releases)
 
-**Principles:** local instead of cloud · commented code and plain-language manuals · every release kept and published with SHA-256 checksums · AI contributions clearly labelled, decisions and review stay human · nothing loaded from third-party servers, security issues can be reported confidentially.
+**Principles:** local instead of cloud · commented code and plain-language manuals · every release kept and published with SHA-256 checksums · AI contributions clearly labelled, decisions and review stay human · code reviewed repeatedly, also by other AI models than the one that wrote it · security issues can be reported confidentially.
 
 **Contact:** via [aiverisonda.com](https://aiverisonda.com/about/#kontakt) or the issues and discussions of each project.
