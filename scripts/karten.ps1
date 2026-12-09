@@ -23,7 +23,10 @@ $utf8 = New-Object Text.UTF8Encoding($false)
 function Api([string]$pfad) {
   $kopf = @{ 'X-GitHub-Api-Version' = '2022-11-28'; 'Accept' = 'application/vnd.github+json' }
   if ($token) { $kopf['Authorization'] = "Bearer $token" }
-  return Invoke-RestMethod -Uri "https://api.github.com/$pfad" -Headers $kopf -UserAgent 'smkern-profilkarten' -TimeoutSec 60
+  # Erst in eine Variable: PowerShell 7 liefert JSON-Listen sonst als EIN verschachteltes Objekt,
+  # PowerShell 5.1 als einzelne Einträge. So kommt in beiden Fällen eine flache Liste heraus.
+  $antwort = Invoke-RestMethod -Uri "https://api.github.com/$pfad" -Headers $kopf -UserAgent 'smkern-profilkarten' -TimeoutSec 60
+  return $antwort
 }
 function Zahl($n) { return ('{0:N0}' -f [double]$n).Replace(',', '.') }
 function X([string]$t) { return [Security.SecurityElement]::Escape($t) }
@@ -33,8 +36,8 @@ function Datum($d) {
 }
 
 # ── Öffentliche Daten holen ─────────────────────────────────────────────────
-$repos = @(Api "users/$Konto/repos?per_page=100&type=owner") |
-  Where-Object { -not $_.private -and -not $_.fork -and -not $_.archived -and $_.name -ne $Konto }
+$repos = @(@(Api "users/$Konto/repos?per_page=100&type=owner") |
+  Where-Object { -not $_.private -and -not $_.fork -and -not $_.archived -and $_.name -ne $Konto })
 $sterne = 0; $downloads = 0
 foreach ($r in $repos) {
   $sterne += [int]$r.stargazers_count
@@ -47,6 +50,11 @@ $haupt = $repos | Where-Object { $_.name -eq $Hauptprojekt } | Select-Object -Fi
 $version = '–'; $vDatum = ''
 if ($haupt) {
   try { $neu = Api "repos/$Konto/$Hauptprojekt/releases/latest"; $version = $neu.tag_name; $vDatum = Datum $neu.published_at } catch { }
+}
+# Sperre: Lieber gar nichts schreiben als falsche Nullen über gute Werte.
+# Das Hauptprojekt ist öffentlich und hat Releases; fehlt eins davon, hat die Abfrage versagt.
+if (-not $haupt -or $version -eq '–') {
+  throw "Hauptprojekt '$Hauptprojekt' oder sein neuestes Release nicht gefunden (Projekte: $($repos.Count)). Grafiken bleiben unverändert."
 }
 Write-Host ("Öffentliche Projekte: {0}, Sterne: {1}, Release-Downloads: {2}, {3}: {4} ({5})" -f $repos.Count, $sterne, $downloads, $Hauptprojekt, $version, $vDatum)
 
