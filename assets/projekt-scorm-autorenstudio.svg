@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 230" role="img" aria-label="SCORM-AutorenStudio – Version 3.67.1 · 09.12.2026">
+  <defs>
+    <linearGradient id="grund" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#102236"/></linearGradient>
+    <linearGradient id="marke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+  </defs>
+  <rect width="1000" height="230" rx="18" fill="url(#grund)"/>
+  <rect x="36" y="40" width="88" height="88" rx="20" fill="url(#marke)"/>
+  <text x="80" y="104" text-anchor="middle" fill="#ffffff" font-size="60" font-weight="800" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">S</text>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="152" y="72" fill="#ffffff" font-size="34" font-weight="700">SCORM-AutorenStudio</text>
+    <text x="152" y="108" fill="#b9c8d8" font-size="20">Kurse und Übungen für Moodle erstellen – eine HTML-Datei,</text>
+    <text x="152" y="136" fill="#b9c8d8" font-size="20">ohne Installation, ohne Cloud, ohne Programmieren.</text>
+    <text x="152" y="184" fill="#18d8e6" font-size="17" font-weight="600" letter-spacing="0.5">Version 3.67.1 · 09.12.2026</text>
+    <text x="964" y="184" text-anchor="end" fill="#9fb3c8" font-size="16">SCORM 1.2 · Moodle · Open Source (EUPL 1.2)</text>
+  </g>
+</svg>

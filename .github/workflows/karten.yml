@@ -1,0 +1,39 @@
+# Erneuert täglich die Grafiken der Profilseite (Kennzahlen, Projektkarte)
+# aus öffentlichen GitHub-Daten. Ein Commit entsteht nur, wenn sich etwas geändert hat.
+name: Profilgrafiken aktualisieren
+
+on:
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/karten.ps1', '.github/workflows/karten.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: karten
+  cancel-in-progress: false
+
+jobs:
+  karten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Grafiken erzeugen
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/karten.ps1
+
+      - name: Speichern, wenn geändert
+        run: |
+          git add assets/kennzahlen.svg assets/projekt-scorm-autorenstudio.svg
+          if git diff --cached --quiet; then echo "Keine Änderung."; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet -m "Profilgrafiken aktualisiert"
+          git push --quiet

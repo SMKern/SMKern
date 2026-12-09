@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">Sven-Michael Kern</title>
+  <desc id="beschreibung">KI, Open Source und digitale Bildung – datenschutzfreundliche Software, die lokal läuft.</desc>
+  <defs>
+    <linearGradient id="grund" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#102236"/>
+    </linearGradient>
+    <radialGradient id="schein" cx="0.82" cy="0.45" r="0.55">
+      <stop offset="0" stop-color="#18d8e6" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#18d8e6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="raster" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#18d8e6" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <clipPath id="karte"><rect width="1000" height="300" rx="18"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#karte)">
+    <rect width="1000" height="300" fill="url(#grund)"/>
+    <rect width="1000" height="300" fill="url(#raster)"/>
+    <rect width="1000" height="300" fill="url(#schein)"/>
+
+    <!-- Schaltkreis-Motiv rechts: Leitungen mit Knoten, ein Knoten in Berry -->
+    <g fill="none" stroke="#18d8e6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+      <path d="M690 150H760L790 120H850"/>
+      <path d="M690 150H760L790 180H880"/>
+      <path d="M720 150V90L750 60H800"/>
+      <path d="M720 150V210L750 240H820"/>
+      <path d="M850 120L880 90H930"/>
+      <path d="M880 180L910 210H950"/>
+      <path d="M800 60H860"/>
+    </g>
+    <g fill="#07111f" stroke="#18d8e6" stroke-width="3">
+      <circle cx="850" cy="120" r="7"/>
+      <circle cx="930" cy="90" r="7"/>
+      <circle cx="860" cy="60" r="7"/>
+      <circle cx="820" cy="240" r="7"/>
+      <circle cx="950" cy="210" r="7"/>
+    </g>
+    <circle cx="690" cy="150" r="11" fill="#18d8e6"/>
+    <circle cx="880" cy="180" r="9" fill="#d6336c"/>
+    <circle cx="880" cy="180" r="17" fill="none" stroke="#d6336c" stroke-opacity="0.35" stroke-width="2"/>
+
+    <!-- Text -->
+    <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+      <text x="60" y="92" fill="#18d8e6" font-size="17" font-weight="700" letter-spacing="3">KI · OPEN SOURCE · DIGITALE BILDUNG</text>
+      <text x="58" y="162" fill="#ffffff" font-size="58" font-weight="700" letter-spacing="-0.5">Sven-Michael Kern</text>
+      <text x="60" y="208" fill="#b9c8d8" font-size="24">Datenschutzfreundliche Software, die lokal läuft –</text>
+      <text x="60" y="240" fill="#b9c8d8" font-size="24">mit KI entwickelt, frei für alle.</text>
+    </g>
+    <rect x="60" y="262" width="56" height="4" rx="2" fill="#d6336c"/>
+  </g>
+</svg>
